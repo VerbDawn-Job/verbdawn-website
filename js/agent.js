@@ -24,9 +24,16 @@
         "Our consulting work helps clients turn goals into a practical plan: discovery, solution design, rollout support, and adoption. VerbDawn Group can also provide contract workers to organisations that need extra capacity for a defined period.",
     },
     {
-      keys: ["design", "designing", "content", "curriculum", "instructional", "e-learning", "elearning"],
+      keys: ["design", "designing", "content", "curriculum", "instructional", "e-learning", "elearning", "graphic", "graphics"],
       answer:
-        "Graphic Design at VerbDawn Group covers learning content and experience design: course outlines, instructor materials, learner guides, labs or practice activities, and visual structure so training is clear and usable.",
+        "Graphic Design at VerbDawn Group covers learning content and visual design: course outlines, instructor materials, learner guides, slides, practice activities, and a visual system so training is clear and usable. The homepage studio specimens show the standard of graphics and detail.",
+    },
+    {
+      keys: ["quality", "specimen", "portfolio", "example", "standard", "work sample"],
+      answer:
+        "You can judge VerbDawn Group quality from this website: visual hierarchy, graphic system, and the studio specimens for slides, workbooks, agendas, and consulting briefs. Client examples can be discussed by email at " +
+        CONTACT_EMAIL +
+        ".",
     },
     {
       keys: ["service", "offer", "what do you do", "expertise"],
@@ -94,7 +101,7 @@
 
   async function aiAnswer(question) {
     const system =
-      "You are the VerbDawn Group website assistant. Answer only from these facts: VerbDawn Group is a Learning Partner, Consulting, and Graphic Design organisation. Contact email is " +
+      "You are the VerbDawn Group website assistant. Answer only from these facts: VerbDawn Group is a Learning Partner, Consulting, and Graphic Design organisation. The website itself is a sample of the graphic and content standard, with studio specimens on the homepage. Contact email is " +
       CONTACT_EMAIL +
       ". The website is public with a Coming Soon banner. Do not invent phone numbers, addresses, staff names, awards, or vendor partnerships. Keep answers under 90 words. If unsure, invite the visitor to email " +
       CONTACT_EMAIL +
