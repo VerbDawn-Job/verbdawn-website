@@ -188,26 +188,25 @@
       state.history.push({ question, answer });
       state.pendingQuestion = question;
 
-      if (!email) {
-        status.textContent = "Add your email if you want the team to reply directly to you.";
-        return;
-      }
-
       status.textContent = "Sending your question to the team…";
       try {
-        await window.VerbDawnMail.sendEnquiry({
-          _subject: "VerbDawn assistant question from " + (name || email),
+        const result = await window.VerbDawnMail.sendEnquiry({
+          _subject: "VerbDawn assistant question from " + (name || email || "website visitor"),
           _replyto: email,
-          _template: "table",
-          _captcha: "false",
           name: name || "Website visitor",
-          email,
+          email: email || "Not provided",
           question,
           assistant_answer: answer,
           page: location.href,
-          note: "Reply to this email to write directly to the visitor.",
+          note: email
+            ? "Reply to this email to write directly to the visitor."
+            : "The visitor did not leave an email address.",
         });
-        status.textContent = "Sent. If the team replies, it will go to " + email + ".";
+        status.textContent = result.needsActivation
+          ? "Sent. Open the confirmation email in " + CONTACT_EMAIL + " so this question and future questions can be delivered."
+          : email
+            ? "Sent. If the team replies, it will go to " + email + "."
+            : "Sent to the VerbDawn team.";
         status.className = "status ok";
       } catch {
         status.textContent = "The answer is above. Email " + CONTACT_EMAIL + " if you still need a personal reply.";
