@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" role="img" aria-label="VerbDawn Groups">
+  <defs>
+    <linearGradient id="dawn" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#f5c518"/>
+      <stop offset="1" stop-color="#ff8a3d"/>
+    </linearGradient>
+  </defs>
+  <circle cx="24" cy="24" r="20" fill="#0e4550"/>
+  <path d="M8 30c6-12 26-12 32 0" fill="none" stroke="url(#dawn)" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="24" cy="18" r="5.5" fill="url(#dawn)"/>
+  <text x="54" y="22" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#0e4550">VerbDawn</text>
+  <text x="54" y="38" font-family="Arial, sans-serif" font-size="11" letter-spacing="2.4" fill="#1a6d7c">GROUPS</text>
+</svg>
