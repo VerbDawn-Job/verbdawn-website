@@ -181,9 +181,39 @@ function bindContactForm() {
   }
 }
 
+function bindReveal() {
+  const items = document.querySelectorAll(".section, .page-hero, .cta-band, .card, .work-tile");
+  if (!items.length) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    items.forEach((item) => item.classList.add("in"));
+    return;
+  }
+  items.forEach((item) => item.classList.add("reveal"));
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -8% 0px" }
+  );
+  items.forEach((item) => {
+    const rect = item.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      item.classList.add("in");
+    } else {
+      observer.observe(item);
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   bindMenu();
   bindContactForm();
+  bindReveal();
 });
 
 window.VerbDawnMail = { CONTACT_EMAIL, sendEnquiry };
