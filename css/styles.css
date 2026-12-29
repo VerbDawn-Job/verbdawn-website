@@ -332,6 +332,10 @@ textarea { min-height: 140px; resize: vertical; }
 .status.ok { color: #0d6b3d; }
 .status.err { color: #9b1c1c; }
 .hp { position: absolute; left: -9999px; }
+.thanks-card h2 { margin-bottom: 0.7rem; }
+.thanks-card .btn { margin-top: 0.6rem; }
+button:disabled { opacity: 0.7; cursor: wait; }
+[hidden] { display: none !important; }
 
 .article-list { display: grid; gap: 1rem; }
 .article-list article {
