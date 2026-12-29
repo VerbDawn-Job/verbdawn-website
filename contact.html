@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Contact VerbDawn Group | Official Website</title>
-  <meta name="description" content="Contact VerbDawn Group at selahlightgroup@gmail.com for Learning Partner, Consulting, and Graphic Design enquiries." />
+  <meta name="description" content="Contact VerbDawn Group at selahlightgroup@gmail.com for Learning Partner, Consulting, Graphic Design, and contract worker enquiries." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="VerbDawn Group" />
   <meta name="theme-color" content="#071428" />
@@ -19,7 +19,7 @@
   <link rel="icon" href="assets/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/favicon.png" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=20261229d" />
+  <link rel="stylesheet" href="css/styles.css?v=20261229g" />
 </head>
 <body data-page="contact">
   <div class="coming-soon">Coming soon <span>— VerbDawn Group is preparing the full public launch. You can already explore the site and contact us.</span></div>
@@ -53,8 +53,12 @@
         <p>Email: <a href="mailto:selahlightgroup@gmail.com">selahlightgroup@gmail.com</a></p>
         <p>When you send a message from this form or from the assistant, it arrives at that inbox. If the team clicks Reply, the response goes directly to the email address you entered.</p>
       </div>
-      <form id="contact-form" class="card">
-        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" />
+      <form id="contact-form" class="card" action="https://formsubmit.co/selahlightgroup@gmail.com" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" id="contact-subject" value="VerbDawn Group enquiry" />
+        <input type="hidden" name="_replyto" id="contact-replyto" value="" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" id="contact-next" value="" />
         <label>Name<input name="name" required maxlength="80" /></label>
         <label>Email address<input name="email" type="email" required maxlength="120" /></label>
         <label>Organisation<input name="organisation" maxlength="120" /></label>
@@ -63,14 +67,18 @@
             <option>Learning Partner</option>
             <option>Consulting</option>
             <option>Graphic Design</option>
+            <option>Contract workers</option>
             <option>Careers</option>
             <option>General</option>
           </select>
         </label>
         <label>Message<textarea name="message" required maxlength="2000"></textarea></label>
+        <label>Attachment <span class="optional">(optional)</span>
+          <input name="attachment" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.txt,.rtf" />
+        </label>
         <button class="btn btn-gold" type="submit">Send message</button>
         <p id="contact-status" class="status"></p>
-        <p class="form-note">Your name, email, organisation, topic, and message are emailed to selahlightgroup@gmail.com.</p>
+        <p class="form-note">Your name, email, organisation, topic, message, and optional attachment are emailed to selahlightgroup@gmail.com. Attachments can be a brief, CV, or requirement document, up to 5 MB.</p>
       </form>
       <div id="contact-thanks" class="card thanks-card" hidden>
         <p class="kicker">Enquiry sent</p>
@@ -88,7 +96,7 @@
     </div>
     <div class="wrap copyright">© 2026 VerbDawn Group</div>
   </footer>
-  <script src="js/site.js?v=20261229d"></script>
-  <script src="js/agent.js?v=20261229d"></script>
+  <script src="js/site.js?v=20261229g"></script>
+  <script src="js/agent.js?v=20261229g"></script>
 </body>
 </html>

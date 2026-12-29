@@ -19,9 +19,9 @@
         "As a Learning Partner, VerbDawn Group designs and delivers training for teams, partners, and customers. Sessions can be planned as instructor-led workshops, virtual classes, or blended programmes. Tell me the audience and topic, and I can help you shape the enquiry.",
     },
     {
-      keys: ["consult", "consulting", "advisory", "implementation", "professional service"],
+      keys: ["consult", "consulting", "advisory", "implementation", "professional service", "contract worker", "contract workers", "contractor", "staffing"],
       answer:
-        "Our consulting work helps clients turn goals into a practical plan: discovery, solution design, rollout support, and adoption. We focus on reducing time to benefit, improving scalability, and helping teams work in a more agile way.",
+        "Our consulting work helps clients turn goals into a practical plan: discovery, solution design, rollout support, and adoption. VerbDawn Group can also provide contract workers to organisations that need extra capacity for a defined period.",
     },
     {
       keys: ["design", "designing", "content", "curriculum", "instructional", "e-learning", "elearning"],
@@ -31,7 +31,7 @@
     {
       keys: ["service", "offer", "what do you do", "expertise"],
       answer:
-        "VerbDawn Group combines three services: Learning Partner programmes, Consulting, and Graphic Design. Together they help clients learn a topic, apply it in real work, and keep the supporting materials up to date.",
+        "VerbDawn Group combines three services: Learning Partner programmes, Consulting, and Graphic Design. Consulting also includes providing contract workers to organisations that need extra capacity.",
     },
     {
       keys: ["contact", "email", "reach", "phone", "address"],

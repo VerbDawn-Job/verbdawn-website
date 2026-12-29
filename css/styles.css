@@ -135,7 +135,12 @@ p { margin: 0 0 1rem; }
   transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
 .btn:hover { transform: translateY(-1px); }
-.btn-gold {
+.btn-gold,
+a.btn-gold,
+button.btn-gold,
+.btn-gold:hover,
+a.btn-gold:hover,
+button.btn-gold:hover {
   background: linear-gradient(180deg, #e0c27a, #c6a15b);
   color: var(--navy);
   box-shadow: 0 10px 22px rgba(154, 120, 64, 0.28);
@@ -294,7 +299,9 @@ p { margin: 0 0 1rem; }
 .cta-band .wrap { width: 100%; }
 .cta-band h2 { color: white; }
 .cta-band p { color: #d9d3c6; }
-.cta-band a { color: var(--gold-bright); }
+.cta-band p a { color: var(--gold-bright); }
+.cta-band .btn-gold,
+.cta-band .btn-gold:hover { color: var(--navy); }
 
 .site-footer {
   background: #050d1c;
@@ -329,6 +336,8 @@ input, textarea, select {
 }
 textarea { min-height: 140px; resize: vertical; }
 .form-note, .status { color: var(--muted); font-size: 0.95rem; }
+.optional { font-weight: 600; color: var(--muted); }
+input[type="file"] { padding: 0.65rem 0.9rem; }
 .status.ok { color: #0d6b3d; }
 .status.err { color: #9b1c1c; }
 .hp { position: absolute; left: -9999px; }
