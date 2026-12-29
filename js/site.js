@@ -1,6 +1,6 @@
 const CONTACT_EMAIL = "selahlightgroup@gmail.com";
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
-const FORM_POST = "https://formsubmit.co/" + CONTACT_EMAIL;
+const FORM_ENDPOINT = "https://sendm8.com/f/" + CONTACT_EMAIL;
+const FORM_FALLBACK = "https://gforms.org/ajax/" + CONTACT_EMAIL;
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 
 function qs(sel, root = document) {
@@ -18,9 +18,26 @@ function selectedFile(form) {
   return input && input.files && input.files[0] ? input.files[0] : null;
 }
 
-async function postEnquiry(payload, file) {
+function readResult(text) {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return { message: text };
+  }
+}
+
+function isAccepted(result, message) {
+  const needsActivation = /activat|confirm/i.test(message) || result.pending === "confirmation" || result.activation === true;
+  const ok =
+    result.ok === true ||
+    result.success === true ||
+    result.success === "true";
+  return { ok: ok || needsActivation, needsActivation };
+}
+
+async function postEnquiry(endpoint, payload, file) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 90000);
+  const timer = setTimeout(() => controller.abort(), 20000);
   const body = new FormData();
   Object.entries(payload).forEach(([key, value]) => {
     if (value !== undefined && value !== null) body.append(key, String(value));
@@ -28,28 +45,20 @@ async function postEnquiry(payload, file) {
   if (file) body.append("attachment", file, file.name);
 
   try {
-    const response = await fetch(file ? FORM_POST : FORM_ENDPOINT, {
+    const response = await fetch(endpoint, {
       method: "POST",
-      headers: { Accept: file ? "text/html,application/json" : "application/json" },
+      headers: { Accept: "application/json" },
       body,
       signal: controller.signal,
     });
     const text = await response.text();
-    let result = {};
-    try {
-      result = JSON.parse(text);
-    } catch {
-      result = { message: text };
-    }
+    const result = readResult(text);
     const message = String(result.message || text || "");
-    const needsActivation = /activat/i.test(message);
-    const ok = file
-      ? response.ok || needsActivation
-      : response.ok && (result.success === "true" || result.success === true);
-    if (!ok && !needsActivation) {
+    const accepted = isAccepted(result, message);
+    if (!response.ok || !accepted.ok) {
       throw new Error(result.message || "Unable to send your message right now.");
     }
-    return { ...result, needsActivation };
+    return { ...result, needsActivation: accepted.needsActivation };
   } catch (error) {
     if (error.name === "AbortError") {
       throw new Error("The form service took too long to respond.");
@@ -62,9 +71,9 @@ async function postEnquiry(payload, file) {
 
 async function sendEnquiry(payload, file) {
   try {
-    return await postEnquiry(payload, file);
+    return await postEnquiry(FORM_ENDPOINT, payload, file);
   } catch (error) {
-    return postEnquiry(payload, file);
+    return postEnquiry(FORM_FALLBACK, payload, file);
   }
 }
 
@@ -78,30 +87,11 @@ function bindMenu() {
   });
 }
 
-function openMailFallback(payload, file) {
-  const lines = [
-    "Name: " + payload.name,
-    "Email: " + payload.email,
-    "Organisation: " + payload.organisation,
-    "Topic: " + payload.topic,
-    "Message: " + payload.message,
-  ];
-  if (file) lines.push("Please attach this file before sending: " + file.name);
-  const href =
-    "mailto:" +
-    CONTACT_EMAIL +
-    "?subject=" +
-    encodeURIComponent(payload._subject) +
-    "&body=" +
-    encodeURIComponent(lines.join("\n"));
-  window.location.href = href;
-}
-
 function showThankYou(form, thanks, activationNeeded) {
   const copy = qs("#contact-thanks-copy", thanks);
   if (copy) {
     copy.textContent = activationNeeded
-      ? "Thank you. Your enquiry was received. Open the activation email in " + CONTACT_EMAIL + " and click Activate Form so this message and future messages can be delivered."
+      ? "Thank you. Your enquiry was received. Open the confirmation email in " + CONTACT_EMAIL + " and click the link so this message and future messages can be delivered."
       : "Thank you. Your enquiry has been sent to VerbDawn Group. We will reply to the email address you entered.";
   }
   form.hidden = true;
@@ -164,10 +154,9 @@ function bindContactForm() {
         setStatus(status, "Thank you. Your enquiry has been sent.", "ok");
       }
     } catch (error) {
-      openMailFallback(payload, file);
       setStatus(
         status,
-        "The form service is unavailable. Your email app should open with the enquiry details. Please send that email to " + CONTACT_EMAIL + (file ? ", and attach " + file.name + " before sending." : "."),
+        "We could not send that just now. Please email " + CONTACT_EMAIL + " directly.",
         "err"
       );
     } finally {
