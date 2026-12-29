@@ -1,8 +1,12 @@
-# VerbDawn Groups website
+# VerbDawn Group website
 
-Public preview site for VerbDawn Groups: Learning Partner, Consulting, and Designing.
+Official public preview for VerbDawn Group: Learning Partner, Consulting, and Graphic Design.
+
+Live site: https://verbdawn-job.github.io/verbdawn-website/
 
 Contact: selahlightgroup@gmail.com
+
+Search engines can take days to list a new site. Submit `https://verbdawn-job.github.io/verbdawn-website/` in Google Search Console and request indexing after the sitemap is added.
 
 ## Local preview
 
