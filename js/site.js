@@ -11,9 +11,9 @@ function setStatus(el, message, kind) {
   el.className = "status" + (kind ? " " + kind : "");
 }
 
-async function sendEnquiry(payload) {
+async function postEnquiry(payload) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20000);
+  const timer = setTimeout(() => controller.abort(), 90000);
   const body = new FormData();
   Object.entries(payload).forEach(([key, value]) => {
     if (value !== undefined && value !== null) body.append(key, String(value));
@@ -41,6 +41,14 @@ async function sendEnquiry(payload) {
     throw error;
   } finally {
     clearTimeout(timer);
+  }
+}
+
+async function sendEnquiry(payload) {
+  try {
+    return await postEnquiry(payload);
+  } catch (error) {
+    return postEnquiry(payload);
   }
 }
 
@@ -82,7 +90,7 @@ function bindContactForm() {
     const organisation = String(data.organisation || "").trim();
     const topic = String(data.topic || "General").trim();
     const message = String(data.message || "").trim();
-    setStatus(status, "Sending your message…");
+    setStatus(status, "Sending your message… This can take up to a minute.");
     if (submit) submit.disabled = true;
     try {
       const result = await sendEnquiry({
